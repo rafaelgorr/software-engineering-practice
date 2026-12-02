@@ -30,20 +30,44 @@ fn permute<T: Clone>(items: &mut [T], index: usize, result: &mut Vec<Vec<T>>) {
     }
 }
 
-fn permutation(str: &Vec<char>) {
+fn permutation(str: &Vec<char>) -> Vec<String> {
     let mut permutations: Vec<Vec<char>> = Vec::new();
 
     permute(&mut str.clone(), 0, &mut permutations);
 
+    permutations.sort();
     let result: Vec<String> = permutations
         .iter()
         .map(|chars| chars.iter().collect())
         .collect();
-    // permutations.sort();
-    println!("{:?}", result);
+    result
 }
 
 fn main() {
+    let input = vec!['A', 'B', 'C', 'D'];
+    println!("{:?}", permutation(&input).len());
+}
+
+#[cfg(test)]
+#[test]
+fn abc() {
     let input = vec!['A', 'B', 'C'];
-    permutation(&input);
+
+    assert_eq!(
+        permutation(&input),
+        vec!["ABC", "ACB", "BAC", "BCA", "CAB", "CBA"]
+    );
+}
+#[test]
+fn abcd() {
+    let input = vec!['A', 'B', 'C', 'D'];
+
+    assert_eq!(
+        permutation(&input),
+        vec![
+            "ABCD", "ABDC", "ACBD", "ACDB", "ADBC", "ADCB", "BACD", "BADC", "BCAD", "BCDA", "BDAC",
+            "BDCA", "CABD", "CADB", "CBAD", "CBDA", "CDAB", "CDBA", "DABC", "DACB", "DBAC", "DBCA",
+            "DCAB", "DCBA"
+        ]
+    );
 }
