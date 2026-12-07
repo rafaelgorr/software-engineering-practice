@@ -1,5 +1,5 @@
 [package]
-name = "merge_k_sorted_lists"
+name = "rust-merge-k-sorted-lists"
 version = "0.1.0"
 edition = "2021"
 
