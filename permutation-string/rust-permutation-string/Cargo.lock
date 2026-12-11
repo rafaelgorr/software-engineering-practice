@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "rust"
+name = "rust-permutation-string"
 version = "0.1.0"
